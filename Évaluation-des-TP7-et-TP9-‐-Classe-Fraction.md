@@ -49,16 +49,26 @@ Voici les principales fonctionnalités que j'ai spécifiées pour la classe `Fra
 
 Voici les valeurs de test que j'ai utilisées pour valider chaque méthode :
 
-| Méthode              | Cas de test                                                                                          |
-|----------------------|------------------------------------------------------------------------------------------------------|
-| `__init__`           | Fraction simple (3/4), négative (-2/4), dénominateur zéro (1/0), simplification automatique (6/8).   |
-| `__str__`            | Conversion de fractions (3/4, -2/4, 0/1).                                                           |
-| `as_mixed_number`    | Conversion en nombre mixte (7/3, -7/3, 6/3).                                                        |
-| `__add__`            | Addition de fractions simples (1/2 + 1/3, 1/4 + -1/4).                                              |
-| `__eq__`             | Égalité entre fractions équivalentes (2/3 == 4/6) et différentes (2/3 != 3/4).                       |
-| `is_integer`         | Fractions entières (4/2) et non entières (3/2).                                                     |
-| `is_proper`          | Fractions propres (1/2) et impropres (3/2).                                                         |
-| `is_adjacent_to`     | Fractions adjacentes (1/2 et 1/3) et non adjacentes (1/2 et 2/3).                                    |
+### Tableau des tests
+
+| **Test**                     | **Valeur(s) d'entrée**          | **Résultat attendu**                     |
+|-------------------------------|----------------------------------|------------------------------------------|
+| **Initialisation**            | `Fraction(3, 4)`               | `"3/4"`                                  |
+|                               | `Fraction(6, 8)`               | `"3/4"`                                  |
+|                               | `Fraction(-2, 4)`              | `"-1/2"`                                 |
+|                               | `Fraction(0, 1)`               | `"0"`                                    |
+| **Addition**                  | `Fraction(1, 2) + Fraction(1, 3)` | `Fraction(5, 6)`                        |
+|                               | `Fraction(1, 4) + Fraction(-1, 4)` | `Fraction(0, 1)`                        |
+| **Multiplication**            | `Fraction(2, 3) * Fraction(3, 4)` | `Fraction(1, 2)`                        |
+|                               | `Fraction(-1, 2) * Fraction(2, 3)` | `Fraction(-1, 3)`                       |
+| **Division**                  | `Fraction(1, 2) / Fraction(2, 3)` | `Fraction(3, 4)`                        |
+|                               | `Fraction(1, 2) / Fraction(0, 1)` | Exception `ZeroDivisionError`           |
+| **Égalité**                   | `Fraction(2, 3) == Fraction(4, 6)` | `True`                                  |
+| **Conversion en flottant**    | `float(Fraction(1, 2))`        | `0.5`                                    |
+|                               | `float(Fraction(2, 3))`        | `0.6666666666666666`                     |
+| **Propriétés** : entier       | `Fraction(4, 2).is_integer()`  | `True`                                   |
+|                               | `Fraction(3, 2).is_integer()`  | `False`                                  |
+
 
 ---
 
