@@ -76,6 +76,26 @@ Voici les valeurs de test que j'ai utilisées pour valider chaque méthode :
 
 ---
 
+### Feedback graçe aux tests
+
+Graçe aux tests j'ai pu me rendre compte que j'avais fait des erreurs de précision dans mon code et cela m'a permis de rendre mon code plus robuste. Comme : 
+
+### 1. Méthode `as_mixed_number`
+- **Problème :** Les fractions négatives n'étaient pas bien gérées.
+- **Erreur :** 
+  ```plaintext
+  AssertionError: '-3 2/3' != '-2 1/3'
+
+### 2. Méthode `is_adjacent_to`
+#### Description du Problème
+- **Problème :** Les fractions adjacentes n'étaient pas correctement identifiées.
+- **Erreur Rencontrée :**
+  ```plaintext
+  AssertionError: False is not true
+
+
+---
+
 ## Conclusion
 
 Ces travaux pratiques m'ont permis de :
